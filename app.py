@@ -30,14 +30,19 @@ with st.sidebar:
     top_k = st.slider("Top-K results", 1, 10, 5)
     st.caption("This app runs text-only inference on CPU to reduce memory use. Video/audio/image extraction is outside this text benchmark.")
 
-@st.cache_resource(show_spinner="Loading text-only EmbeddingGemma 2 on CPU...")
+@st.cache_resource(show_spinner="Loading EmbeddingGemma 2...")
 def load_model():
-    # This experiment embeds text. Disable unused image/audio encoders to reduce RAM.
-    return SentenceTransformer(
+
+    model = SentenceTransformer(
         MODEL_ID,
         device="cpu",
-        config_kwargs={"vision_config": None, "audio_config": None},
+        config_kwargs={
+            "vision_config": None,
+            "audio_config": None
+        }
     )
+
+    return model
 
 def read_upload(uploaded):
     name = uploaded.name.lower()
